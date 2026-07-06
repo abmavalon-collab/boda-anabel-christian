@@ -1,84 +1,189 @@
-body{
-    margin:0;
-    background:transparent;
-    overflow:hidden;
-}
+*{
 
-#spotify-widget{
-
-    position:fixed;
-    bottom:20px;
-    right:20px;
-
-    display:flex;
-    flex-direction:column;
-    align-items:flex-end;
-
-    z-index:9999;
-}
-
-#spotify-btn{
-
-    width:60px;
-    height:60px;
-
-    border:none;
-    border-radius:50%;
-
-    cursor:pointer;
-
-    background:#1DB954;
-
-    box-shadow:0 10px 25px rgba(0,0,0,.35);
-
-    transition:.3s;
-}
-
-#spotify-btn:hover{
-
-    transform:scale(1.08);
+margin:0;
+padding:0;
+box-sizing:border-box;
 
 }
 
-#spotify-btn img{
+html,body{
 
-    width:32px;
-    height:32px;
+background:transparent;
+overflow:hidden;
+
+font-family:Georgia,serif;
+
+}
+
+/* CONTENEDOR */
+
+.spotify-container{
+
+position:fixed;
+
+right:22px;
+bottom:22px;
+
+z-index:999999;
+
+display:flex;
+
+flex-direction:column;
+
+align-items:flex-end;
+
+}
+
+/* PLAYER */
+
+#player{
+
+width:380px;
+
+max-width:calc(100vw - 30px);
+
+display:none;
+
+margin-bottom:15px;
+
+animation:show .45s ease;
+
+}
+
+#player iframe{
+
+width:100%;
+height:152px;
+
+border:0;
+
+box-shadow:
+
+0 18px 45px rgba(0,0,0,.22);
+
+}
+
+/* BOTÓN */
+
+#toggle{
+
+width:68px;
+height:68px;
+
+border-radius:50%;
+
+border:none;
+
+cursor:pointer;
+
+background:white;
+
+color:#B58A2C;
+
+font-size:34px;
+
+font-weight:bold;
+
+box-shadow:
+
+0 8px 30px rgba(0,0,0,.25);
+
+transition:.35s;
+
+}
+
+#toggle:hover{
+
+transform:scale(1.08);
+
+box-shadow:
+
+0 12px 40px rgba(0,0,0,.35);
+
+}
+
+#toggle span{
+
+position:relative;
+top:-2px;
+
+}
+
+/* abierto */
+
+.open{
+
+display:block !important;
+
+}
+
+/* móvil */
+
+@media(max-width:700px){
+
+.spotify-container{
+
+right:10px;
+left:10px;
+
+bottom:12px;
+
+align-items:center;
 
 }
 
 #player{
 
-    width:330px;
-
-    margin-bottom:15px;
-
-    display:none;
-
-    animation:fade .35s;
+width:100%;
 
 }
 
-#player.show{
+#toggle{
 
-    display:block;
+width:58px;
+height:58px;
+
+font-size:28px;
 
 }
 
-@keyframes fade{
+}
 
-    from{
+/* televisión */
 
-        opacity:0;
-        transform:translateY(20px);
+@media(min-width:1800px){
 
-    }
+#player{
 
-    to{
+width:470px;
 
-        opacity:1;
-        transform:translateY(0);
+}
 
-    }
+#toggle{
+
+width:82px;
+height:82px;
+
+font-size:42px;
+
+}
+
+}
+
+@keyframes show{
+
+from{
+
+opacity:0;
+transform:translateY(30px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
 
 }
