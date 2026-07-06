@@ -1,8 +1,19 @@
-const btn = document.getElementById("spotify-btn");
-const player = document.getElementById("player");
+const boton=document.getElementById("toggle");
 
-btn.onclick = () => {
+const player=document.getElementById("player");
 
-    player.classList.toggle("show");
+boton.addEventListener("click",()=>{
+
+player.classList.toggle("open");
+
+if(player.classList.contains("open")){
+
+boton.innerHTML="✕";
+
+}else{
+
+boton.innerHTML="♫";
 
 }
+
+});
